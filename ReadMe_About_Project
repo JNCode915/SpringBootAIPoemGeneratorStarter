@@ -1,0 +1,8 @@
+This is a simple Spring AI MVC Project
+Uses Spring Boot + Thymeleaf + OpenAI API
+It gets the user input, to generate a haiku
+Send the prompt to got model to generate the haiku
+And send the response back to the screen
+Open AI API Key is required to run the project, you can get it from https://platform.openai.com/account/api-keys
+
+

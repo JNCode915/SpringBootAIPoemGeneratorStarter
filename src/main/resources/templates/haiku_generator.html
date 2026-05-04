@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haiku Generator</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <h2>Haiku Generator</h2>
+    <form   method="post" th:action="@{/generate-haiku}" th:object="${haikuRequest}">
+        <!-- Single-line text box -->
+        <label for="name">Give the name of the topic on which Haiku has to be generated:</label>
+        <input type="text" id="topic" name="topic" placeholder="Enter your topic" th:field ="*{topic}" required>
+		<br>
+		
+        <!-- Multi-line text area -->
+        <label for="message">Haiku:</label>
+        <textarea rows="5" cols="40" id="haiku" name="haiku" placeholder="Generate Haiku Here..." th:field ="*{haiku}"></textarea>
+
+        <button type="submit">Submit</button>
+        <!-- Clear button that clears the form fields without submitting -->
+        <button type="button" id="clearBtn">Clear</button>
+    </form>
+
+    <script>
+        // Clear the form fields when the Clear button is clicked
+        document.getElementById('clearBtn').addEventListener('click', function() {
+            // Get the form element and reset its fields
+            const form = this.closest('form');
+            if (form) {
+                // Reset will clear the inputs to their initial values (usually empty)
+                form.reset();
+                // Ensure any bound textarea/input values are emptied explicitly
+                const topic = document.getElementById('topic');
+                const haiku = document.getElementById('haiku');
+                if (topic) topic.value = '';
+                if (haiku) haiku.value = '';
+            }
+        });
+    </script>
+
+
+
+</body>
+</html>
